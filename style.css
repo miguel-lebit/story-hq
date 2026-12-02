@@ -111,7 +111,6 @@ body {
     margin-top: 8px;
 }
 
-/* Estilos do Criador e Inputs */
 .criador-layout {
     display: flex;
     flex-wrap: wrap;
@@ -164,7 +163,6 @@ body {
     background: #fffbeb;
 }
 
-/* Botões */
 .btn-hq {
     display: block;
     width: 100%;
@@ -191,6 +189,7 @@ body {
     background: #cccccc;
     color: #666666;
     cursor: not-allowed;
+    transform: none;
 }
 
 .btn-secundario {
@@ -201,7 +200,6 @@ body {
     display: none !important;
 }
 
-/* Tela de Cena */
 .quadro-cena {
     border: 4px solid #000000;
     background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
@@ -285,7 +283,6 @@ body {
     color: #ffffff;
 }
 
-/* Caixa de Ação Livre */
 .caixa-acao-livre {
     background: #f1f5f9;
     border: 4px dashed #000000;
