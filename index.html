@@ -3,15 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>STORY - HQ Interativa</title>
-    <link rel="stylesheet" href="style.css">
+    <title>STORY - A Cidadela Perdida</title>
+    <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
     <div class="pagina-hq">
-        <div class="titulo-hq">⚡ STORY: CRIE SEU HERÓI ⚡</div>
+        <div class="titulo-hq">⚡ STORY: A CIDADELA PERDIDA ⚡</div>
 
-        <!-- TELA 1: CRIADOR DE PERSONAGEM -->
         <div id="tela-criador">
             <div class="criador-layout">
                 <div class="criador-preview">
@@ -21,7 +20,7 @@
 
                 <div class="criador-form">
                     <label>Nome do Herói:</label>
-                    <input type="text" id="input-nome" class="input-hq" placeholder="Ex: Sombra Neon">
+                    <input type="text" id="input-nome" class="input-hq" placeholder="Ex: Kael Sombrio">
 
                     <label>Cor da Pele:</label>
                     <select id="select-pele" class="input-hq" onchange="atualizarPreview()">
@@ -31,40 +30,44 @@
                         <option value="#86efac">Alienígena</option>
                     </select>
 
-                    <label>Cor da Roupa:</label>
+                    <label>Cor da Armadura:</label>
                     <select id="select-roupa" class="input-hq" onchange="atualizarPreview()">
-                        <option value="#ef4444">Vermelho</option>
-                        <option value="#3b82f6">Azul</option>
-                        <option value="#a855f7">Roxo</option>
-                        <option value="#16a34a">Verde</option>
+                        <option value="#ef4444">Vermelho Rubi</option>
+                        <option value="#3b82f6">Azul Astral</option>
+                        <option value="#a855f7">Roxo Arcano</option>
+                        <option value="#16a34a">Verde Esmeralda</option>
                     </select>
 
-                    <label>Acessório:</label>
+                    <label>Equipamento:</label>
                     <select id="select-acessorio" class="input-hq" onchange="atualizarPreview()">
-                        <option value="fones">Fones de Ouvido</option>
-                        <option value="visor">Visor Cyber</option>
-                        <option value="mascara">Máscara</option>
+                        <option value="visor">Visor Tático</option>
+                        <option value="mascara">Máscara das Sombras</option>
+                        <option value="fones">Comunicador Orbital</option>
                     </select>
 
                     <label>Superpoder:</label>
-                    <input type="text" id="input-poder" class="input-hq" placeholder="Ex: Golpe Relâmpago">
+                    <input type="text" id="input-poder" class="input-hq" placeholder="Ex: Lâmina de Plasma">
 
-                    <label>História de Fundo:</label>
+                    <label>Origem do Herói:</label>
                     <select id="select-origem" class="input-hq">
-                        <option value="Sobrevivente de um meteoro cósmico que despertou energia pura nas suas mãos.">Despertar Cósmico</option>
-                        <option value="Agente rebelde que fugiu de uma base secreta levando um traje experimental.">Agente Rebelde</option>
-                        <option value="Guardião vindo de outra dimensão para impedir o colapso do nosso mundo.">Viajante Dimensional</option>
+                        <option value="Caçador de relíquias que atravessou o Deserto de Cinzas em busca do cristal perdido.">Caçador de Relíquias</option>
+                        <option value="Guerreiro exilado que jurou derrotar o Império das Máquinas antes do eclipse.">Guerreiro Exilado</option>
+                        <option value="Viajante interdimensional que caiu neste planeta com uma missão secreta.">Viajante Dimensional</option>
                     </select>
                 </div>
             </div>
 
-            <button class="btn-hq" onclick="iniciarJogo()">▶ COMEÇAR MISSÃO!</button>
+            <button class="btn-hq" onclick="iniciarJogo()">▶ ENTRAR NA CIDADELA!</button>
         </div>
 
-        <!-- TELA 2: HISTÓRIA COM OPÇÕES PRÉ-PROGRAMADAS -->
         <div id="tela-historia" class="escondido">
+            <div class="barra-status">
+                <span>❤️ Energia: <strong id="hud-vida">100%</strong></span>
+                <span>🏆 Fase: <strong id="hud-fase">1 / 4</strong></span>
+            </div>
+
             <div class="quadro-cena">
-                <div class="onomatopeia" id="efeito-sonoro">KABOOM!!</div>
+                <div class="onomatopeia" id="efeito-sonoro">RUMBLE!!</div>
                 <div class="personagem-cena" id="avatar-cena"></div>
                 <div class="balao-fala">
                     <div class="nome-falante" id="nome-cena">Herói</div>
@@ -76,6 +79,6 @@
         </div>
     </div>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=2"></script>
 </body>
 </html>

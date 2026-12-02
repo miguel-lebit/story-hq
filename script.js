@@ -1,8 +1,9 @@
 var heroi = {
     nome: "Herói",
-    poder: "Super Força",
+    poder: "Lâmina de Plasma",
     origem: "",
-    svg: ""
+    svg: "",
+    energia: 100
 };
 
 function desenharAvatar(pele, roupa, acessorio) {
@@ -37,6 +38,14 @@ function atualizarPreview() {
 
 atualizarPreview();
 
+function atualizarHUD(faseTexto) {
+    if (heroi.energia < 0) heroi.energia = 0;
+    document.getElementById("hud-vida").innerText = heroi.energia + "%";
+    if (faseTexto) {
+        document.getElementById("hud-fase").innerText = faseTexto;
+    }
+}
+
 function iniciarJogo() {
     var nomeDigitado = document.getElementById("input-nome").value.trim();
     var poderDigitado = document.getElementById("input-poder").value.trim();
@@ -45,10 +54,11 @@ function iniciarJogo() {
     var acessorio = document.getElementById("select-acessorio").value;
     var origem = document.getElementById("select-origem").value;
 
-    heroi.nome = nomeDigitado !== "" ? nomeDigitado : "Sombra Neon";
-    heroi.poder = poderDigitado !== "" ? poderDigitado : "Golpe Relâmpago";
+    heroi.nome = nomeDigitado !== "" ? nomeDigitado : "Kael Sombrio";
+    heroi.poder = poderDigitado !== "" ? poderDigitado : "Lâmina de Plasma";
     heroi.origem = origem;
     heroi.svg = desenharAvatar(pele, roupa, acessorio);
+    heroi.energia = 100;
 
     document.getElementById("tela-criador").classList.add("escondido");
     document.getElementById("tela-historia").classList.remove("escondido");
@@ -64,49 +74,128 @@ function carregarCena(cena) {
     var opcoesEl = document.getElementById("container-opcoes");
     opcoesEl.innerHTML = "";
 
+    // Se a energia acabar em qualquer momento, vai para derrota
+    if (heroi.energia <= 0 && cena !== "game_over") {
+        carregarCena("game_over");
+        return;
+    }
+
     if (cena === "origem") {
-        efeitoEl.innerText = "ORIGEM!! ⚡";
-        textoEl.innerText = heroi.origem + " Hoje à noite, com o poder [" + heroi.poder + "], " + heroi.nome + " precisa salvar a metrópole de uma ameaça gigante!";
-        criarBotao("▶ Saltar para o topo da Torre Central", function() { carregarCena("inicio"); });
+        atualizarHUD("Prólogo");
+        efeitoEl.innerText = "DESTINO!! ⚡";
+        textoEl.innerText = heroi.origem + " Diante dos portões de ferro da Cidadela Subterrânea, " + heroi.nome + " prepara [" + heroi.poder + "]. Um erro aqui pode custar tudo.";
+        criarBotao("▶ Descer pelo abismo até a entrada", function() { carregarCena("fase1"); });
     }
-    else if (cena === "inicio") {
-        efeitoEl.innerText = "KRA-KOOM!! 💥";
-        textoEl.innerText = "Um Colosso Mecânico de 30 metros agarrou o reator no topo da torre e está sugando toda a energia da cidade! Ele dispara um raio laser na sua direção!";
-        criarBotao("1. Saltar pelos cabos de aço para chegar às costas dele", function() { carregarCena("cabos"); });
-        criarBotao("2. Usar os refletores da torre para cegar os sensores dele", function() { carregarCena("refletores"); });
-        criarBotao("3. [PODER: " + heroi.poder + "] Partir para o ataque direto!", function() { carregarCena("poder"); }, true);
+    // FASE 1: A PONTE DE LAVA E AS TORRES SENTINELA
+    else if (cena === "fase1") {
+        atualizarHUD("1 / 4");
+        efeitoEl.innerText = "SHING!! 🔥";
+        textoEl.innerText = "Você chega a uma ponte estreita sobre um rio de magma. Duas Torres Sentinela miram lasers vermelhos no seu peito. O portão do outro lado está trancado por uma trava magnética.";
+        criarBotao("1. Correr em zigue-zague para desviar dos tiros", function() {
+            heroi.energia -= 35;
+            atualizarHUD("1 / 4");
+            carregarCena("fase1_ferido");
+        });
+        criarBotao("2. Usar os pilares quebrados como cobertura e avançar devagar", function() {
+            carregarCena("fase2");
+        });
+        criarBotao("3. [PODER: " + heroi.poder + "] Destruir o gerador central da ponte!", function() {
+            carregarCena("fase2_bonus");
+        }, true);
     }
-    else if (cena === "cabos") {
-        efeitoEl.innerText = "SWOOSH!! 🌪️";
-        textoEl.innerText = "Você desliza pelos cabos em alta velocidade e pousa bem em cima da armadura do Colosso, onde fica o núcleo de energia exposto!";
-        criarBotao("Arrancar o núcleo de energia agora!", function() { carregarCena("fim_epico"); });
-        criarBotao("Sabotar os propulsores antes", function() { carregarCena("fim_estrategia"); });
+    else if (cena === "fase1_ferido") {
+        efeitoEl.innerText = "ZAP!! 💥";
+        textoEl.innerText = "Você conseguiu cruzar a ponte, mas um disparo acertou seu ombro (-35% de energia)! Você força a trava magnética e entra no salão interno.";
+        criarBotao("Seguir para o Labirinto de Espelhos", function() { carregarCena("fase2"); });
     }
-    else if (cena === "refletores") {
-        efeitoEl.innerText = "FLASH!! ✨";
-        textoEl.innerText = "A luz intensa deixa o robô desorientado! Ele começa a girar sem controle e abre uma brecha na guarda, mas prepara um pulso elétrico!";
-        criarBotao("Aproveitar a brecha e atingir o peito do robô", function() { carregarCena("fim_epico"); });
-        criarBotao("Ficar parado esperando ele parar de girar", function() { carregarCena("fim_derrota"); });
+    else if (cena === "fase2_bonus") {
+        atualizarHUD("2 / 4");
+        efeitoEl.innerText = "KA-BOOM!! ⚡";
+        textoEl.innerText = "Golpe perfeito! A explosão do gerador desativou todas as defesas da entrada e abriu uma passagem secreta direto para o Santuário Interno!";
+        criarBotao("Avançar pelo atalho secreto", function() { carregarCena("fase3"); });
     }
-    else if (cena === "poder") {
-        efeitoEl.innerText = "ZAP-POW!! ⚡";
-        textoEl.innerText = heroi.nome + " concentra toda a energia de [" + heroi.poder + "] e atravessa o raio laser, atingindo em cheio o centro do Colosso Mecânico!";
-        criarBotao("Ver o desfecho da batalha!", function() { carregarCena("fim_epico"); });
+    // FASE 2: O LABIRINTO DE ESPELHOS E A CHARADA DO GUARDIÃO
+    else if (cena === "fase2") {
+        atualizarHUD("2 / 4");
+        efeitoEl.innerText = "ECHO!! 👁️";
+        textoEl.innerText = "No Salão dos Espelhos, uma voz metálica ecoa: 'Três portas estão à sua frente. Uma leva ao abismo, outra às chamas eternas, e a terceira guarda um leão que não come há três anos. Qual você escolhe?'";
+        criarBotao("Porta 1: O Abismo sem Fundo", function() {
+            heroi.energia -= 60;
+            atualizarHUD("2 / 4");
+            carregarCena("fase2_erro");
+        });
+        criarBotao("Porta 2: As Chamas Eternas", function() {
+            heroi.energia -= 60;
+            atualizarHUD("2 / 4");
+            carregarCena("fase2_erro");
+        });
+        criarBotao("Porta 3: O Leão faminto há 3 anos", function() {
+            carregarCena("fase3");
+        });
     }
-    else if (cena === "fim_epico") {
-        efeitoEl.innerText = "VITÓRIA!! 🏆";
-        textoEl.innerText = "BOOOOM!! O Colosso desmorona em faíscas e a energia volta para toda a cidade! Os telões mostram o rosto de " + heroi.nome + " como o maior herói da metrópole!";
-        criarBotao("🔄 Jogar com Outro Herói", function() { location.reload(); });
+    else if (cena === "fase2_erro") {
+        efeitoEl.innerText = "ARGH!! 💀";
+        textoEl.innerText = "Armadilha! Você sofreu dano grave (-60% de energia) e foi jogado de volta para a entrada do salão! (Dica: um leão sem comer há 3 anos já morreu de fome!)";
+        criarBotao("Voltar e escolher a porta certa", function() { carregarCena("fase2"); });
     }
-    else if (cena === "fim_estrategia") {
-        efeitoEl.innerText = "LENDÁRIO!! 🔥";
-        textoEl.innerText = "Sem propulsores, o Colosso perde o equilíbrio e cai direto no oceano sem destruir um único prédio! Uma vitória perfeita de " + heroi.nome + "!";
-        criarBotao("🔄 Jogar com Outro Herói", function() { location.reload(); });
+    // FASE 3: O GUARDIÃO DO NÚCLEO (CHEFE - ETAPA 1)
+    else if (cena === "fase3") {
+        atualizarHUD("3 / 4");
+        efeitoEl.innerText = "ROOOAR!! 🤖";
+        textoEl.innerText = "Você entra no Santuário! O Titã de Obsidiana — um guerreiro blindado de 4 metros — protege o Cristal do Núcleo. Ele ergue um escudo de energia impenetrável e prepara um golpe sísmico!";
+        criarBotao("1. Atacar o escudo de frente com força total", function() {
+            heroi.energia -= 50;
+            atualizarHUD("3 / 4");
+            carregarCena("fase3_contraataque");
+        });
+        criarBotao("2. Saltar para as vigas do teto e atacar pelas costas", function() {
+            carregarCena("fase4");
+        });
+        criarBotao("3. [PODER: " + heroi.poder + "] Sobrecarregar o escudo dele!", function() {
+            carregarCena("fase4");
+        }, true);
     }
-    else if (cena === "fim_derrota") {
-        efeitoEl.innerText = "BZZZT!! 💫";
-        textoEl.innerText = "O pulso elétrico atingiu a torre e derrubou você na rede de proteção! O Colosso ainda está de pé!";
-        criarBotao("↩ Voltar para a luta!", function() { carregarCena("inicio"); });
+    else if (cena === "fase3_contraataque") {
+        efeitoEl.innerText = "CRASH!! 🛡️";
+        textoEl.innerText = "O escudo refletiu seu ataque (-50% de energia)! O Titã avança para o golpe final, mas deixou as costas expostas!";
+        criarBotao("Esquivar e contra-atacar agora!", function() { carregarCena("fase4"); });
+    }
+    // FASE 4: BATALHA FINAL (CHEFE - ETAPA 2)
+    else if (cena === "fase4") {
+        atualizarHUD("4 / 4 - FINAL");
+        efeitoEl.innerText = "OVERLOAD!! 🔥";
+        textoEl.innerText = "O escudo do Titã quebrou! Furioso, ele começa a absorver a energia do Cristal para destruir toda a Cidadela em 5 segundos! Você só tem uma chance!";
+        criarBotao("1. Arrancar o Cristal do Núcleo antes que exploda", function() {
+            carregarCena("vitoria_suprema");
+        });
+        criarBotao("2. [PODER: " + heroi.poder + "] Canalizar tudo em um único golpe final!", function() {
+            carregarCena("vitoria_lendaria");
+        }, true);
+        criarBotao("3. Tentar fugir da Cidadela antes da explosão", function() {
+            carregarCena("final_fuga");
+        });
+    }
+    // FINAIS
+    else if (cena === "vitoria_lendaria") {
+        efeitoEl.innerText = "LENDÁRIO!! 🏆";
+        textoEl.innerText = "COM UM IMPACTO COLOSSAL DE [" + heroi.poder + "], " + heroi.nome + " estilhaça a armadura do Titã e estabiliza o Cristal! Com " + heroi.energia + "% de energia restante, você conquista a Cidadela!";
+        criarBotao("🔄 Jogar Novamente", function() { location.reload(); });
+    }
+    else if (cena === "vitoria_suprema") {
+        efeitoEl.innerText = "VITÓRIA!! 💎";
+        textoEl.innerText = "No último milésimo de segundo, " + heroi.nome + " arranca o Cristal do pedestal! O Titã desliga imediatamente e o poder da Cidadela agora pertence a você!";
+        criarBotao("🔄 Jogar Novamente", function() { location.reload(); });
+    }
+    else if (cena === "final_fuga") {
+        efeitoEl.innerText = "BOOOOM!! 🌋";
+        textoEl.innerText = "Você escapou com vida, mas a Cidadela desabou e o Cristal se perdeu nas profundezas. Uma vitória incompleta para " + heroi.nome + ".";
+        criarBotao("🔄 Tentar Conquistar o Cristal Novamente", function() { location.reload(); });
+    }
+    else if (cena === "game_over") {
+        atualizarHUD("DERROTA");
+        efeitoEl.innerText = "GAME OVER!! 💀";
+        textoEl.innerText = "Sua energia chegou a 0%! Os desafios da Cidadela Subterrânea foram implacáveis demais desta vez.";
+        criarBotao("🔄 Tentar a Missão Novamente", function() { location.reload(); });
     }
 }
 
