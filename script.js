@@ -35,7 +35,6 @@ function atualizarPreview() {
     document.getElementById("preview-avatar").innerHTML = desenharAvatar(pele, roupa, acessorio);
 }
 
-// Desenha o boneco inicial assim que a página abre
 atualizarPreview();
 
 function iniciarJogo() {
@@ -46,8 +45,8 @@ function iniciarJogo() {
     var acessorio = document.getElementById("select-acessorio").value;
     var origem = document.getElementById("select-origem").value;
 
-    heroi.nome = nomeDigitado !== "" ? nomeDigitado : "Herói Misterioso";
-    heroi.poder = poderDigitado !== "" ? poderDigitado : "Coragem";
+    heroi.nome = nomeDigitado !== "" ? nomeDigitado : "Sombra Neon";
+    heroi.poder = poderDigitado !== "" ? poderDigitado : "Golpe Relâmpago";
     heroi.origem = origem;
     heroi.svg = desenharAvatar(pele, roupa, acessorio);
 
@@ -66,48 +65,48 @@ function carregarCena(cena) {
     opcoesEl.innerHTML = "";
 
     if (cena === "origem") {
-        efeitoEl.innerText = "ORIGEM!! 📖";
-        textoEl.innerText = heroi.origem + " Agora, com o poder [" + heroi.poder + "], " + heroi.nome + " está pronto para a ação!";
-        criarBotao("▶ Ir para a sala de aula", function() { carregarCena("inicio"); });
+        efeitoEl.innerText = "ORIGEM!! ⚡";
+        textoEl.innerText = heroi.origem + " Hoje à noite, com o poder [" + heroi.poder + "], " + heroi.nome + " precisa salvar a metrópole de uma ameaça gigante!";
+        criarBotao("▶ Saltar para o topo da Torre Central", function() { carregarCena("inicio"); });
     }
     else if (cena === "inicio") {
-        efeitoEl.innerText = "BZZZT!!";
-        textoEl.innerText = "As luzes piscam e um código aparece na lousa: '2 + 2 x 2 = ?'. A porta se tranca! O que você faz?";
-        criarBotao("1. Tocar no quadro negro para investigar", function() { carregarCena("quadro"); });
-        criarBotao("2. Gritar para avisar a turma", function() { carregarCena("turma"); });
-        criarBotao("3. [PODER: " + heroi.poder + "] Usar minha habilidade!", function() { carregarCena("poder"); }, true);
+        efeitoEl.innerText = "KRA-KOOM!! 💥";
+        textoEl.innerText = "Um Colosso Mecânico de 30 metros agarrou o reator no topo da torre e está sugando toda a energia da cidade! Ele dispara um raio laser na sua direção!";
+        criarBotao("1. Saltar pelos cabos de aço para chegar às costas dele", function() { carregarCena("cabos"); });
+        criarBotao("2. Usar os refletores da torre para cegar os sensores dele", function() { carregarCena("refletores"); });
+        criarBotao("3. [PODER: " + heroi.poder + "] Partir para o ataque direto!", function() { carregarCena("poder"); }, true);
     }
-    else if (cena === "quadro") {
-        efeitoEl.innerText = "WHOOSH!!";
-        textoEl.innerText = "Uma passagem secreta se abre atrás da estante revelando um laboratório antigo!";
-        criarBotao("Entrar no laboratório", function() { carregarCena("fim_lab"); });
-        criarBotao("Voltar para a sala", function() { carregarCena("inicio"); });
+    else if (cena === "cabos") {
+        efeitoEl.innerText = "SWOOSH!! 🌪️";
+        textoEl.innerText = "Você desliza pelos cabos em alta velocidade e pousa bem em cima da armadura do Colosso, onde fica o núcleo de energia exposto!";
+        criarBotao("Arrancar o núcleo de energia agora!", function() { carregarCena("fim_epico"); });
+        criarBotao("Sabotar os propulsores antes", function() { carregarCena("fim_estrategia"); });
     }
-    else if (cena === "turma") {
-        efeitoEl.innerText = "CRASH!!";
-        textoEl.innerText = "O código inicia uma contagem regressiva: 10... 9... 8... Qual é a resposta?";
-        criarBotao("Responder 6 (multiplicação primeiro!)", function() { carregarCena("fim_vitoria"); });
-        criarBotao("Responder 8", function() { carregarCena("fim_erro"); });
+    else if (cena === "refletores") {
+        efeitoEl.innerText = "FLASH!! ✨";
+        textoEl.innerText = "A luz intensa deixa o robô desorientado! Ele começa a girar sem controle e abre uma brecha na guarda, mas prepara um pulso elétrico!";
+        criarBotao("Aproveitar a brecha e atingir o peito do robô", function() { carregarCena("fim_epico"); });
+        criarBotao("Ficar parado esperando ele parar de girar", function() { carregarCena("fim_derrota"); });
     }
     else if (cena === "poder") {
-        efeitoEl.innerText = "ZAP!! ⚡";
-        textoEl.innerText = "Usando [" + heroi.poder + "], " + heroi.nome + " resolve que 2 + (2 x 2) = 6 e desativa a armadilha!";
-        criarBotao("Ver final de herói!", function() { carregarCena("fim_vitoria"); });
+        efeitoEl.innerText = "ZAP-POW!! ⚡";
+        textoEl.innerText = heroi.nome + " concentra toda a energia de [" + heroi.poder + "] e atravessa o raio laser, atingindo em cheio o centro do Colosso Mecânico!";
+        criarBotao("Ver o desfecho da batalha!", function() { carregarCena("fim_epico"); });
     }
-    else if (cena === "fim_lab") {
-        efeitoEl.innerText = "FIM - PARTE 1";
-        textoEl.innerText = heroi.nome + " encontrou o servidor secreto da escola. A aventura está só começando!";
-        criarBotao("🔄 Criar Novo Personagem", function() { location.reload(); });
-    }
-    else if (cena === "fim_vitoria") {
+    else if (cena === "fim_epico") {
         efeitoEl.innerText = "VITÓRIA!! 🏆";
-        textoEl.innerText = "A resposta 6 destrancou a sala! " + heroi.nome + " salvou o dia usando [" + heroi.poder + "]!";
-        criarBotao("🔄 Criar Novo Personagem", function() { location.reload(); });
+        textoEl.innerText = "BOOOOM!! O Colosso desmorona em faíscas e a energia volta para toda a cidade! Os telões mostram o rosto de " + heroi.nome + " como o maior herói da metrópole!";
+        criarBotao("🔄 Jogar com Outro Herói", function() { location.reload(); });
     }
-    else if (cena === "fim_erro") {
-        efeitoEl.innerText = "POOF!! 💨";
-        textoEl.innerText = "Ops! Primeiro fazemos 2 x 2 (4) e depois + 2 (total 6).";
-        criarBotao("↩ Tentar novamente", function() { carregarCena("turma"); });
+    else if (cena === "fim_estrategia") {
+        efeitoEl.innerText = "LENDÁRIO!! 🔥";
+        textoEl.innerText = "Sem propulsores, o Colosso perde o equilíbrio e cai direto no oceano sem destruir um único prédio! Uma vitória perfeita de " + heroi.nome + "!";
+        criarBotao("🔄 Jogar com Outro Herói", function() { location.reload(); });
+    }
+    else if (cena === "fim_derrota") {
+        efeitoEl.innerText = "BZZZT!! 💫";
+        textoEl.innerText = "O pulso elétrico atingiu a torre e derrubou você na rede de proteção! O Colosso ainda está de pé!";
+        criarBotao("↩ Voltar para a luta!", function() { carregarCena("inicio"); });
     }
 }
 
