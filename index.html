@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>STORY - Jogo HQ Interativo</title>
+    <title>STORY - Crie Sua Própria HQ</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,31 +11,29 @@
     <div class="pagina-hq">
         <div class="titulo-hq">⚡ STORY: A HQ INTERATIVA ⚡</div>
 
+        <!-- TELA 1: SELEÇÃO OU CRIAÇÃO -->
         <div id="tela-selecao">
-            <p class="subtitulo-hq">
-                Clique em um personagem para começar sua história:
-            </p>
+            <p class="subtitulo-hq">Escolha um herói pronto ou crie o seu do zero:</p>
 
             <div class="grade-personagens">
-                <div class="card-heroi" onclick="selecionarHeroi(0, this)">
+                <div class="card-heroi" onclick="selecionarHeroiPronto(0, this)">
                     <div class="avatar-box" id="svg-0"></div>
                     <h3>Leo Urbano</h3>
-                    <p>Estilo: Moletom e Fones</p>
                     <span class="tag-poder">⚡ Mente Rápida</span>
                 </div>
 
-                <div class="card-heroi" onclick="selecionarHeroi(1, this)">
+                <div class="card-heroi" onclick="selecionarHeroiPronto(1, this)">
                     <div class="avatar-box" id="svg-1"></div>
                     <h3>Nova Cyber</h3>
-                    <p>Estilo: Visor Neon</p>
                     <span class="tag-poder">💻 Hacker de Código</span>
                 </div>
 
-                <div class="card-heroi" onclick="selecionarHeroi(2, this)">
-                    <div class="avatar-box" id="svg-2"></div>
-                    <h3>Max Aventura</h3>
-                    <p>Estilo: Capa e Mochila</p>
-                    <span class="tag-poder">🏃 Super Agilidade</span>
+                <!-- CARD PARA CRIAR PERSONAGEM -->
+                <div class="card-heroi card-criar" onclick="abrirCriador()">
+                    <div class="avatar-box icone-mais">+</div>
+                    <h3>Criar Meu Herói</h3>
+                    <p>Personalize visual, poderes e origem!</p>
+                    <span class="tag-poder">🎨 Modo Criativo</span>
                 </div>
             </div>
 
@@ -44,21 +42,59 @@
             </button>
         </div>
 
-        <div id="tela-historia" class="escondido">
-            <div class="quadro-cena">
-                <div class="onomatopeia" id="efeito-sonoro">BZZZT!!</div>
-                <div class="personagem-cena" id="avatar-cena"></div>
-                <div class="balao-fala">
-                    <div class="nome-falante" id="nome-cena">Herói</div>
-                    <p id="texto-cena">Texto da história...</p>
+        <!-- TELA 2: CRIADOR DE PERSONAGEM -->
+        <div id="tela-criador" class="escondido">
+            <p class="subtitulo-hq">🛠️ OFICINA DE HERÓIS 🛠️</p>
+            
+            <div class="criador-layout">
+                <!-- Prévia ao vivo do Avatar -->
+                <div class="criador-preview">
+                    <div class="avatar-box grande" id="preview-avatar"></div>
+                    <p><strong>Prévia do Visual</strong></p>
                 </div>
-            </div>
 
-            <div class="opcoes-lista" id="container-opcoes"></div>
-        </div>
-    </div>
+                <!-- Formulário -->
+                <div class="criador-form">
+                    <label>Nome do Herói:</label>
+                    <input type="text" id="input-nome" class="input-hq" placeholder="Ex: Capitão Trovão" maxlength="25">
 
-    <script src="script.js"></script>
-</body>
-</html>
+                    <div class="linha-dupla">
+                        <div>
+                            <label>Cor da Pele:</label>
+                            <select id="select-pele" class="input-hq" onchange="atualizarPreview()">
+                                <option value="#fed7aa">Clara</option>
+                                <option value="#d97706">Morena</option>
+                                <option value="#78350f">Negra</option>
+                                <option value="#86efac">Alienígena (Verde)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Cor do Uniforme:</label>
+                            <select id="select-roupa" class="input-hq" onchange="atualizarPreview()">
+                                <option value="#ef4444">Vermelho Herói</option>
+                                <option value="#3b82f6">Azul Sônico</option>
+                                <option value="#a855f7">Roxo Místico</option>
+                                <option value="#16a34a">Verde Floresta</option>
+                            </select>
+                        </div>
+                    </div>
 
+                    <div class="linha-dupla">
+                        <div>
+                            <label>Acessório:</label>
+                            <select id="select-acessorio" class="input-hq" onchange="atualizarPreview()">
+                                <option value="fones">Fones de Ouvido</option>
+                                <option value="visor">Visor Cyber</option>
+                                <option value="mascara">Máscara de Herói</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Superpoder:</label>
+                            <input type="text" id="input-poder" class="input-hq" placeholder="Ex: Controlar o Tempo" maxlength="25">
+                        </div>
+                    </div>
+
+                    <label>História de Fundo (Origem):</label>
+                    <select id="select-origem" class="input-hq" onchange="verificarOrigemCustom()">
+                        <option value="Estudante comum que ganhou poderes após um experimento na feira de ciências.">Estudante da Feira de Ciências</option>
+                        <option value="Viajante do futuro que veio impedir um bug

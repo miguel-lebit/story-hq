@@ -74,9 +74,20 @@ body {
     transform: scale(1.03);
 }
 
+.card-criar {
+    background: #fdf4ff;
+    border-style: dashed;
+}
+
+.icone-mais {
+    font-size: 4rem;
+    font-weight: bold;
+    color: #a855f7;
+}
+
 .avatar-box {
-    width: 140px;
-    height: 140px;
+    width: 130px;
+    height: 130px;
     margin: 0 auto 10px;
     border: 3px solid #000000;
     background: #ffffff;
@@ -85,10 +96,9 @@ body {
     justify-content: center;
 }
 
-.card-heroi h3 {
-    font-size: 1.3rem;
-    margin-bottom: 5px;
-    text-transform: uppercase;
+.avatar-box.grande {
+    width: 170px;
+    height: 170px;
 }
 
 .tag-poder {
@@ -101,6 +111,60 @@ body {
     margin-top: 8px;
 }
 
+/* Estilos do Criador e Inputs */
+.criador-layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 20px;
+    background: #f8fafc;
+    border: 4px solid #000000;
+    padding: 15px;
+}
+
+.criador-preview {
+    flex: 1;
+    min-width: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.criador-form {
+    flex: 2;
+    min-width: 260px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.criador-form label {
+    font-weight: bold;
+    font-size: 0.95rem;
+}
+
+.linha-dupla {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.input-hq {
+    width: 100%;
+    padding: 10px;
+    border: 3px solid #000000;
+    font-size: 1rem;
+    background: #ffffff;
+    box-shadow: 3px 3px 0px #000000;
+}
+
+.input-hq:focus {
+    outline: none;
+    background: #fffbeb;
+}
+
+/* Botões */
 .btn-hq {
     display: block;
     width: 100%;
@@ -108,8 +172,8 @@ body {
     color: #ffffff;
     border: 4px solid #000000;
     box-shadow: 6px 6px 0px #000000;
-    padding: 15px;
-    font-size: 1.2rem;
+    padding: 14px;
+    font-size: 1.15rem;
     font-weight: bold;
     text-transform: uppercase;
     cursor: pointer;
@@ -123,21 +187,21 @@ body {
     transform: translate(-2px, -2px);
 }
 
-.btn-hq:active {
-    transform: translate(3px, 3px);
-    box-shadow: 2px 2px 0px #000000;
-}
-
 .btn-hq:disabled {
     background: #cccccc;
     color: #666666;
     cursor: not-allowed;
 }
 
-.escondido {
-    display: none;
+.btn-secundario {
+    background: #64748b;
 }
 
+.escondido {
+    display: none !important;
+}
+
+/* Tela de Cena */
 .quadro-cena {
     border: 4px solid #000000;
     background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
@@ -183,8 +247,7 @@ body {
     border: 4px solid #000000;
     border-radius: 20px;
     padding: 20px;
-    position: relative;
-    font-size: 1.15rem;
+    font-size: 1.1rem;
     line-height: 1.5;
 }
 
@@ -201,14 +264,16 @@ body {
 .opcoes-lista {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
+    margin-bottom: 20px;
 }
 
 .btn-opcao {
     background: #ffffff;
     color: #000000;
     text-align: left;
-    font-size: 1.05rem;
+    font-size: 1rem;
+    margin-top: 0;
 }
 
 .btn-opcao:hover {
@@ -220,7 +285,30 @@ body {
     color: #ffffff;
 }
 
-.btn-especial:hover {
-    background: #9333ea;
+/* Caixa de Ação Livre */
+.caixa-acao-livre {
+    background: #f1f5f9;
+    border: 4px dashed #000000;
+    padding: 15px;
 }
 
+.label-livre {
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.input-grupo {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-enviar {
+    width: auto;
+    margin-top: 0;
+    background: #16a34a;
+    padding: 0 25px;
+}
+
+.btn-enviar:hover {
+    background: #15803d;
+}

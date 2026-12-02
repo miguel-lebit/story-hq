@@ -1,47 +1,59 @@
-const svgLeo = `<svg viewBox="0 0 100 100" width="120" height="120">
-    <rect width="100" height="100" fill="#bae6fd"/>
-    <circle cx="50" cy="45" r="22" fill="#fed7aa" stroke="#000" stroke-width="3"/>
-    <path d="M28 40 Q50 15 72 40" fill="#1e293b" stroke="#000" stroke-width="3"/>
-    <rect x="22" y="35" width="8" height="18" rx="4" fill="#ef4444" stroke="#000" stroke-width="2"/>
-    <rect x="70" y="35" width="8" height="18" rx="4" fill="#ef4444" stroke="#000" stroke-width="2"/>
-    <circle cx="43" cy="45" r="3" fill="#000"/><circle cx="57" cy="45" r="3" fill="#000"/>
-    <path d="M44 54 Q50 60 56 54" fill="none" stroke="#000" stroke-width="3"/>
-    <path d="M25 95 Q50 68 75 95 Z" fill="#ef4444" stroke="#000" stroke-width="3"/>
-</svg>`;
+// Função que monta o SVG dinamicamente com as cores e acessórios escolhidos
+function gerarAvatarSVG(pele, roupa, acessorio) {
+    let svgAcessorio = "";
+    
+    if (acessorio === "fones") {
+        svgAcessorio = `
+            <rect x="22" y="35" width="8" height="18" rx="4" fill="#ef4444" stroke="#000" stroke-width="2"/>
+            <rect x="70" y="35" width="8" height="18" rx="4" fill="#ef4444" stroke="#000" stroke-width="2"/>
+        `;
+    } else if (acessorio === "visor") {
+        svgAcessorio = `
+            <rect x="32" y="38" width="36" height="11" rx="3" fill="#38bdf8" stroke="#000" stroke-width="2"/>
+        `;
+    } else if (acessorio === "mascara") {
+        svgAcessorio = `
+            <rect x="30" y="38" width="40" height="10" rx="2" fill="#000000"/>
+            <circle cx="43" cy="43" r="2.5" fill="#ffffff"/>
+            <circle cx="57" cy="43" r="2.5" fill="#ffffff"/>
+        `;
+    }
 
-const svgNova = `<svg viewBox="0 0 100 100" width="120" height="120">
-    <rect width="100" height="100" fill="#1e1b4b"/>
-    <circle cx="50" cy="45" r="22" fill="#fde68a" stroke="#000" stroke-width="3"/>
-    <path d="M26 38 L50 12 L74 38 Z" fill="#38bdf8" stroke="#000" stroke-width="3"/>
-    <rect x="32" y="38" width="36" height="11" rx="3" fill="#f43f5e" stroke="#000" stroke-width="2"/>
-    <path d="M44 56 L56 56" stroke="#000" stroke-width="3"/>
-    <path d="M22 95 L32 68 L68 68 L78 95 Z" fill="#0f172a" stroke="#38bdf8" stroke-width="3"/>
-</svg>`;
+    return `<svg viewBox="0 0 100 100" width="120" height="120">
+        <rect width="100" height="100" fill="#e0f2fe"/>
+        <circle cx="50" cy="45" r="22" fill="${pele}" stroke="#000" stroke-width="3"/>
+        <path d="M28 38 Q50 15 72 38" fill="#1e293b" stroke="#000" stroke-width="3"/>
+        <circle cx="43" cy="45" r="3" fill="#000"/><circle cx="57" cy="45" r="3" fill="#000"/>
+        ${svgAcessorio}
+        <path d="M44 55 Q50 61 56 55" fill="none" stroke="#000" stroke-width="3"/>
+        <path d="M25 95 Q50 68 75 95 Z" fill="${roupa}" stroke="#000" stroke-width="3"/>
+    </svg>`;
+}
 
-const svgMax = `<svg viewBox="0 0 100 100" width="120" height="120">
-    <rect width="100" height="100" fill="#fef08a"/>
-    <polygon points="15,95 50,60 85,95" fill="#dc2626" stroke="#000" stroke-width="3"/>
-    <circle cx="50" cy="45" r="22" fill="#d97706" stroke="#000" stroke-width="3"/>
-    <path d="M28 36 Q50 20 72 36" fill="#451a03" stroke="#000" stroke-width="3"/>
-    <circle cx="43" cy="45" r="3" fill="#000"/><circle cx="57" cy="45" r="3" fill="#000"/>
-    <path d="M42 53 Q50 62 58 53" fill="none" stroke="#000" stroke-width="3"/>
-    <path d="M28 95 Q50 70 72 95 Z" fill="#16a34a" stroke="#000" stroke-width="3"/>
-</svg>`;
-
-const herois = [
-    { nome: "Leo Urbano", poder: "Mente Rápida", svg: svgLeo },
-    { nome: "Nova Cyber", poder: "Hacker de Código", svg: svgNova },
-    { nome: "Max Aventura", poder: "Super Agilidade", svg: svgMax }
+// Heróis pré-definidos
+const heroisProntos = [
+    {
+        nome: "Leo Urbano",
+        poder: "Mente Rápida",
+        origem: "Um gênio dos enigmas que nunca tira seus fones de ouvido.",
+        svg: gerarAvatarSVG("#fed7aa", "#ef4444", "fones")
+    },
+    {
+        nome: "Nova Cyber",
+        poder: "Hacker de Código",
+        origem: "Veio de uma escola futurista e consegue conversar com qualquer computador.",
+        svg: gerarAvatarSVG("#fde68a", "#3b82f6", "visor")
+    }
 ];
 
-document.getElementById("svg-0").innerHTML = svgLeo;
-document.getElementById("svg-1").innerHTML = svgNova;
-document.getElementById("svg-2").innerHTML = svgMax;
+document.getElementById("svg-0").innerHTML = heroisProntos[0].svg;
+document.getElementById("svg-1").innerHTML = heroisProntos[1].svg;
 
 let heroiAtual = null;
+let cenaAtual = "inicio";
 
-function selecionarHeroi(indice, elementoCard) {
-    heroiAtual = herois[indice];
+function selecionarHeroiPronto(indice, elementoCard) {
+    heroiAtual = heroisProntos[indice];
     document.querySelectorAll('.card-heroi').forEach(c => c.classList.remove('selecionado'));
     elementoCard.classList.add('selecionado');
 
@@ -50,61 +62,168 @@ function selecionarHeroi(indice, elementoCard) {
     btn.innerText = "▶ JOGAR COM " + heroiAtual.nome.toUpperCase();
 }
 
+// --- FUNÇÕES DO CRIADOR DE PERSONAGEM ---
+function abrirCriador() {
+    document.getElementById('tela-selecao').classList.add('escondido');
+    document.getElementById('tela-criador').classList.remove('escondido');
+    atualizarPreview();
+}
+
+function voltarSelecao() {
+    document.getElementById('tela-criador').classList.add('escondido');
+    document.getElementById('tela-selecao').classList.remove('escondido');
+}
+
+function atualizarPreview() {
+    const pele = document.getElementById('select-pele').value;
+    const roupa = document.getElementById('select-roupa').value;
+    const acessorio = document.getElementById('select-acessorio').value;
+    document.getElementById('preview-avatar').innerHTML = gerarAvatarSVG(pele, roupa, acessorio);
+}
+
+function verificarOrigemCustom() {
+    const select = document.getElementById('select-origem');
+    const customBox = document.getElementById('input-origem-custom');
+    if (select.value === "custom") {
+        customBox.classList.remove('escondido');
+    } else {
+        customBox.classList.add('escondido');
+    }
+}
+
+function salvarPersonagemCriado() {
+    const nome = document.getElementById('input-nome').value.trim() || "Herói Misterioso";
+    const poder = document.getElementById('input-poder').value.trim() || "Coragem Absoluta";
+    const pele = document.getElementById('select-pele').value;
+    const roupa = document.getElementById('select-roupa').value;
+    const acessorio = document.getElementById('select-acessorio').value;
+    
+    const selectOrigem = document.getElementById('select-origem').value;
+    let origem = selectOrigem;
+    if (selectOrigem === "custom") {
+        origem = document.getElementById('input-origem-custom').value.trim() || "Um herói de origem desconhecida.";
+    }
+
+    heroiAtual = {
+        nome: nome,
+        poder: poder,
+        origem: origem,
+        svg: gerarAvatarSVG(pele, roupa, acessorio)
+    };
+
+    document.getElementById('tela-criador').classList.add('escondido');
+    iniciarJogo();
+}
+
+// --- INÍCIO E CENAS DO JOGO ---
 function iniciarJogo() {
     document.getElementById('tela-selecao').classList.add('escondido');
     document.getElementById('tela-historia').classList.remove('escondido');
     document.getElementById('avatar-cena').innerHTML = heroiAtual.svg;
     document.getElementById('nome-cena').innerText = heroiAtual.nome;
-    carregarCena('inicio');
+    carregarCena('intro_origem');
 }
 
 function carregarCena(idCena) {
+    cenaAtual = idCena;
     const textoEl = document.getElementById('texto-cena');
     const efeitoEl = document.getElementById('efeito-sonoro');
     const opcoesEl = document.getElementById('container-opcoes');
     opcoesEl.innerHTML = '';
 
-    if (idCena === 'inicio') {
+    if (idCena === 'intro_origem') {
+        efeitoEl.innerText = "ORIGEM!! 📖";
+        textoEl.innerText = `${heroiAtual.origem} Agora, usando o poder [${heroiAtual.poder}], ${heroiAtual.nome} está prestes a enfrentar um mistério na escola!`;
+        criarBotao("▶ Começar a aventura!", () => carregarCena('inicio'));
+    }
+    else if (idCena === 'inicio') {
         efeitoEl.innerText = "BZZZT!!";
-        textoEl.innerText = "O sinal da escola tocou, mas as luzes da sala começaram a piscar! Na lousa, um código secreto apareceu brilhando: '2 + 2 x 2 = ?'. O que você faz?";
+        textoEl.innerText = "As luzes da sala começam a piscar! Na lousa, um código secreto aparece brilhando: '2 + 2 x 2 = ?'. A porta se tranca sozinha. O que você faz?";
 
         criarBotao("1. Tocar no quadro negro para investigar", () => carregarCena('tocar_quadro'));
         criarBotao("2. Gritar para avisar toda a turma", () => carregarCena('avisar_turma'));
-        criarBotao("3. [PODER: " + heroiAtual.poder + "] Decifrar o código na hora!", () => carregarCena('usar_poder'), true);
+        criarBotao("3. [PODER: " + heroiAtual.poder + "] Usar minha habilidade!", () => carregarCena('usar_poder'), true);
     }
     else if (idCena === 'tocar_quadro') {
         efeitoEl.innerText = "WHOOSH!!";
         textoEl.innerText = "Ao encostar no quadro, uma passagem secreta se abre atrás da estante de livros! Lá dentro há um laboratório cheio de computadores antigos.";
         criarBotao("Entrar no laboratório secreto", () => carregarCena('final_laboratorio'));
-        criarBotao("Voltar e escolher outra ação", () => carregarCena('inicio'));
+        criarBotao("Voltar para a sala", () => carregarCena('inicio'));
     }
     else if (idCena === 'avisar_turma') {
         efeitoEl.innerText = "CRASH!!";
-        textoEl.innerText = "Todos correm para a porta, mas ela está trancada! O código na lousa começa uma contagem regressiva: 10... 9... 8...";
-        criarBotao("Responder que o resultado é 6 (multiplicação primeiro!)", () => carregarCena('final_heroi'));
-        criarBotao("Responder que o resultado é 8", () => carregarCena('final_erro'));
+        textoEl.innerText = "O código na lousa começa uma contagem regressiva: 10... 9... 8... Qual é a resposta certa?";
+        criarBotao("Responder 6 (multiplicação primeiro!)", () => carregarCena('final_heroi'));
+        criarBotao("Responder 8", () => carregarCena('final_erro'));
     }
     else if (idCena === 'usar_poder') {
         efeitoEl.innerText = "ZAP!! ⚡";
-        textoEl.innerText = "Usando sua habilidade [" + heroiAtual.poder + "], você percebe na hora que na matemática a multiplicação vem antes da soma (2 + 4 = 6) e desativa a armadilha!";
-        criarBotao("Ver seu final de herói!", () => carregarCena('final_heroi'));
+        textoEl.innerText = `Com [${heroiAtual.poder}], ${heroiAtual.nome} analisa o sistema, percebe que 2 + (2 x 2) = 6 e desativa a armadilha com estilo!`;
+        criarBotao("Ver final de herói!", () => carregarCena('final_heroi'));
     }
     else if (idCena === 'final_laboratorio') {
         efeitoEl.innerText = "FIM - PARTE 1";
-        textoEl.innerText = "Você encontrou o servidor central da escola! " + heroiAtual.nome + " descobriu um novo mundo onde aprender é uma aventura. Parabéns!";
-        criarBotao("🔄 Jogar Novamente com Outro Personagem", () => location.reload());
+        textoEl.innerText = `Você encontrou o servidor central da escola! ${heroiAtual.nome} descobriu um novo mundo de aventuras.`;
+        criarBotao("🔄 Jogar Novamente", () => location.reload());
     }
     else if (idCena === 'final_heroi') {
         efeitoEl.innerText = "VITÓRIA!! 🏆";
-        textoEl.innerText = "A resposta 6 destrancou todas as portas e transformou a sala em um portal de jogos educativos! " + heroiAtual.nome + " salvou o dia!";
+        textoEl.innerText = `A resposta 6 destrancou todas as portas! ${heroiAtual.nome} salvou o dia usando [${heroiAtual.poder}]!`;
         criarBotao("🔄 Jogar Novamente", () => location.reload());
     }
     else if (idCena === 'final_erro') {
         efeitoEl.innerText = "POOF!! 💨";
         textoEl.innerText = "Ops! Na matemática, fazemos 2 x 2 primeiro (4) e depois somamos 2 (total 6). Uma fumaça colorida encheu a sala!";
-        criarBotao("↩ Tentar o desafio novamente", () => carregarCena('avisar_turma'));
+        criarBotao("↩ Tentar novamente", () => carregarCena('avisar_turma'));
     }
 }
+
+// --- SISTEMA DE AÇÃO / FALA LIVRE ---
+function enviarAcaoLivre() {
+    const input = document.getElementById('input-acao-livre');
+    const textoDigitado = input.value.trim();
+    if (!textoDigitado) return;
+
+    const acaoMinuscula = textoDigitado.toLowerCase();
+    const textoEl = document.getElementById('texto-cena');
+    const efeitoEl = document.getElementById('efeito-sonoro');
+    const opcoesEl = document.getElementById('container-opcoes');
+    
+    input.value = ""; // Limpa o campo
+    opcoesEl.innerHTML = "";
+
+    // Verifica palavras-chave no que o jogador escreveu
+    if (acaoMinuscula.includes("6") || acaoMinuscula.includes("seis")) {
+        efeitoEl.innerText = "DING!! 💡";
+        textoEl.innerText = `${heroiAtual.nome} age rápido: "${textoDigitado}". A lousa pisca em verde aceitando a resposta 6!`;
+        criarBotao("Avançar para a vitória!", () => carregarCena('final_heroi'));
+    } 
+    else if (acaoMinuscula.includes("poder") || acaoMinuscula.includes("atacar") || acaoMinuscula.includes("quebrar")) {
+        efeitoEl.innerText = "KABOOM!! 💥";
+        textoEl.innerText = `${heroiAtual.nome} decide: "${textoDigitado}". Usando [${heroiAtual.poder}], uma faísca de energia revela uma passagem secreta na parede!`;
+        criarBotao("Entrar na passagem secreta", () => carregarCena('final_laboratorio'));
+    }
+    else if (acaoMinuscula.includes("gritar") || acaoMinuscula.includes("falar") || acaoMinuscula.includes("ajuda")) {
+        efeitoEl.innerText = "ECO!! 📢";
+        textoEl.innerText = `${heroiAtual.nome} exclama: "${textoDigitado}". O som da sua voz faz o sistema da lousa reagir e pedir a senha numérica!`;
+        criarBotao("Responder o enigma (6)", () => carregarCena('final_heroi'));
+        criarBotao("Voltar a observar a sala", () => carregarCena('inicio'));
+    }
+    else {
+        // Resposta genérica criativa para qualquer outra coisa que o jogador inventar
+        efeitoEl.innerText = "AÇÃO!! ✨";
+        textoEl.innerText = `${heroiAtual.nome} faz o seguinte: "${textoDigitado}". A sala inteira fica em silêncio observando sua atitude ousada, enquanto a lousa continua piscando '2 + 2 x 2 = ?'!`;
+        criarBotao("Continuar investigando a lousa", () => carregarCena('tocar_quadro'));
+        criarBotao("Usar poder agora!", () => carregarCena('usar_poder'), true);
+    }
+}
+
+// Permite apertar ENTER para enviar a ação livre
+document.getElementById('input-acao-livre').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        enviarAcaoLivre();
+    }
+});
 
 function criarBotao(texto, acao, especial = false) {
     const btn = document.createElement('button');
@@ -113,4 +232,3 @@ function criarBotao(texto, acao, especial = false) {
     btn.onclick = acao;
     document.getElementById('container-opcoes').appendChild(btn);
 }
-
